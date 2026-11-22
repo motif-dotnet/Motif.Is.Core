@@ -4,7 +4,10 @@ name: Specs
 on:
   push:
     branches: [main]
+    # A change to the top-level docs alone needn't run the specs.
+    paths-ignore: ["*.md"]
   pull_request:
+    paths-ignore: ["*.md"]
   workflow_dispatch:
 
 permissions:
@@ -13,6 +16,7 @@ permissions:
 jobs:
   specs:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-dotnet@v6
